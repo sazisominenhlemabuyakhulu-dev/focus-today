@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Focus Today
+An AI organiser that turns messy notes into a summary and action items.
+I built it for juggling a group app project with my modules.
 
-## Getting Started
+## How to run it
+You need Node.js 20.9 or newer and a free Gemini API key.
 
-First, run the development server:
+1. Clone the repository and open the folder.
+2. Run `npm install`
+3. Create a file called `.env.local` containing `GEMINI_API_KEY=your-key`
+4. Run `npm run dev` and open http://localhost:3000
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+On Windows, if PowerShell blocks scripts, use `npm.cmd` instead of `npm`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## What works
+- Paste notes and get a summary and action items.
+- Owners and due dates are filled in where the notes give them.
+- A second AI model is tried if the first one fails.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Decisions
+- Next.js with TypeScript: one project for the screen and the server.
+- The API key stays on the server and out of GitHub.
+- The AI is told not to guess missing owners or dates.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How I used AI
+Claude guided the setup and wrote much of the code. Gemini reads the notes.
+I tested the output with the three sets of notes in `samples/`.
 
-## Learn More
+## Where the AI got it wrong
+My notes said "submit on Sunday", and it wrote "Submit assignment".
+I changed the prompt to stop it inventing details. I retested, and it no
+longer added "assignment".
 
-To learn more about Next.js, take a look at the following resources:
+## What does not work yet
+- Tasks are not saved, ticked off or ranked, and there is no "Today" view.
+- Results show as raw data.
+- "database?? someone must sort it out" lost the word "database".
+- "I think" and "maybe" are shown as certain.
+- The writer is labelled "me", "I" or no owner.
+- "by friday", written on a Friday, was read as the same day.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## With more time
+- Show when the AI is unsure about a date or a task.
+- Let me correct tasks before saving them.
+- Label my own tasks the same way every time.
