@@ -24,7 +24,9 @@ button { font: inherit; cursor: pointer; border: none; }
 ul { list-style: none; display: grid; gap: 10px; }
 .task { border: 1px solid #eee3f5; border-radius: 14px; padding: 14px; }
 .task label { display: flex; gap: 10px; align-items: center; font-weight: 600; cursor: pointer; }
-.task input { width: 18px; height: 18px; accent-color: #a8327a; }
+.task input[type="checkbox"] { width: 18px; height: 18px; accent-color: #a8327a; }
+.meta input[type="number"] { width: 70px; padding: 4px 8px; font: inherit; border: 1px solid #d9cde6; border-radius: 8px; }
+.meta button { padding: 4px 10px; border-radius: 8px; }
 .done { opacity: 0.55; }
 .done label span { text-decoration: line-through; }
 
