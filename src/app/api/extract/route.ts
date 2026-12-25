@@ -15,8 +15,8 @@ const schema = {
       type: "array",
       items: {
         type: "object",
-        properties: { task: text, owner: optional, due: optional },
-        required: ["task", "owner", "due"],
+               properties: { task: text, owner: optional, due: optional, minutes: { type: "integer" } },
+        required: ["task", "owner", "due", "minutes"],
       },
     },
   },
@@ -33,6 +33,7 @@ Use null for owner or due date if the notes do not give one. Do not guess.
 Use only information that is in the notes. Never invent what a task is about.
 If a task is unclear, keep the writer's words and add "(unclear)".
 Write due dates as YYYY-MM-DD.
+For minutes, estimate how long each task will take.
 
 Notes:
 ${notes}`;

@@ -1,5 +1,5 @@
 # Focus Today
-An AI organiser that turns messy notes into a summary and action items.
+An AI organiser that turns messy notes into tasks and plans my day.
 I built it for juggling a group app project with my modules.
 
 ## How to run it
@@ -7,39 +7,41 @@ You need Node.js 20.9 or newer and a free Gemini API key.
 
 1. Clone the repository and open the folder.
 2. Run `npm install`
-3. Create a file called `.env.local` containing `GEMINI_API_KEY=your-key`
+3. Create `.env.local` containing `GEMINI_API_KEY=your-key`
 4. Run `npm run dev` and open http://localhost:3000
 
-On Windows, if PowerShell blocks scripts, use `npm.cmd` instead of `npm`.
+On Windows, if PowerShell blocks scripts, use `npm.cmd`.
 
-## What works
-- Paste notes and get a summary and action items.
-- Owners and due dates are filled in where the notes give them.
-- A second AI model is tried if the first one fails.
+## What it does
+- Turns notes into a summary and action items with owners and due dates.
+- Keeps tasks from all notes in one list that I can tick off or delete.
+- Today's plan: picks my tasks that fit the hours I have.
 
 ## Decisions
-- Next.js with TypeScript: one project for the screen and the server.
-- The API key stays on the server and out of GitHub.
-- The AI is told not to guess missing owners or dates.
+- Code, not AI, ranks the plan: due first, then starred, then by date.
+- The AI estimates minutes, and I can correct them.
+- Tasks with no owner count as mine, so they are not forgotten.
+- Tasks are saved in browser localStorage, which is simple and needs no database.
+- The API key stays on the server. A second model is tried if one fails.
 
 ## How I used AI
 Claude guided the setup and wrote much of the code. Gemini reads the notes.
-I tested the output with the three sets of notes in `samples/`.
+I tested with the notes in `samples/`.
 
 ## Where the AI got it wrong
-My notes said "submit on Sunday", and it wrote "Submit assignment".
-I changed the prompt to stop it inventing details. I retested, and it no
-longer added "assignment".
+Code from Claude used `new Date()` while the page was rendering, which
+Next.js blocked. I read the error and moved it into `useEffect`.
+Gemini also turned "submit on Sunday" into "Submit assignment". I changed
+the prompt and retested.
 
 ## What does not work yet
-- Tasks are not saved, ticked off or ranked, and there is no "Today" view.
-- Results show as raw data.
-- "database?? someone must sort it out" lost the word "database".
+- "by friday" is read differently between runs.
 - "I think" and "maybe" are shown as certain.
-- The writer is labelled "me", "I" or no owner.
-- "by friday", written on a Friday, was read as the same day.
+- My name is fixed in the code, so other users' names are not treated as "me".
+- Tasks stay in one browser only.
+- Pasting the same notes twice creates duplicate tasks.
 
 ## With more time
-- Show when the AI is unsure about a date or a task.
-- Let me correct tasks before saving them.
-- Label my own tasks the same way every time.
+- Let me edit task names, owners and dates.
+- Add a setting for the user's name.
+- Flag uncertain tasks and remove duplicates.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Today from "./Today";
 
 type Task = {
   id: string;
@@ -8,6 +9,8 @@ type Task = {
   owner: string | null;
   due: string | null;
   done: boolean;
+    minutes?: number;
+  important?: boolean;
 };
 
 export default function Home() {
@@ -122,6 +125,14 @@ export default function Home() {
         {summary && <p className="summary">{summary}</p>}
       </section>
 
+
+      <Today
+        tasks={tasks}
+        today={today}
+        onChange={(id, changes) =>
+          setTasks((old) => old.map((t) => (t.id === id ? { ...t, ...changes } : t)))
+        }
+      />
       <section className="card">
         <h2>My tasks</h2>
         {tasks.length === 0 && <p>Nothing yet. Paste some notes above.</p>}
