@@ -1,0 +1,6 @@
+group mtg notes
+- Thabo says he'll do login page by friday
+- database?? someone must sort it out
+- Lerato doing the UI, no date yet
+- me = testing, before we demo on 5 Jan
+- wifi was bad again smh
